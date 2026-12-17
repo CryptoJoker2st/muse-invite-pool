@@ -69,4 +69,11 @@ for (let i = 0; i < 10; i++) {
 r = await call("GET", "stats");
 check("invalid code removed after 3 reports", r.data.available === 1);
 
+// 站长码优先发放
+await call("POST", "codes", { code: "CQWMAI" });
+const pc1 = await call("POST", "claim", {});
+check("priority code claimed first", pc1.data.code === "CQWMAI");
+const pc2 = await call("POST", "claim", {});
+check("priority code stays first", pc2.data.code === "CQWMAI");
+
 console.log(`\n全部 ${pass} 项自检通过`);
