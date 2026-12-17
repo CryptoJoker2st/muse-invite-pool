@@ -55,3 +55,10 @@ button.bad { border-color: var(--bad); color: var(--bad); }
 .faq summary { cursor: pointer; font-weight: 700; }
 .faq p { color: var(--muted); }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 20px 40px; }
+.hero h1 { white-space: pre-line; }
+.lang-switch {
+  max-width: 720px; margin: 0 auto; padding: 18px 20px 0;
+  display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+}
+.lang-switch button { padding: 6px 14px; font-size: 14px; border-radius: 999px; }
+.lang-switch button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
