@@ -9,19 +9,21 @@
 
 ## 技术
 
-Cloudflare Pages（静态前端 `public/`）+ Pages Functions（`functions/api/`）+ D1 数据库。
-全部在 Cloudflare 免费额度内。
+Cloudflare Workers（静态前端 `public/` + API `src/`，`wrangler.toml` 已配好）+ D1 数据库。
+也兼容 Pages Functions（`functions/api/`）。全部在 Cloudflare 免费额度内。
 
 ## 部署
 
-1. 在 Cloudflare 控制台 **Storage & Databases → D1** 创建数据库 `muse-invite-pool`，
-   打开它的 **Console**，把 `schema.sql` 整段粘贴执行。
-2. **Workers & Pages → Create → Pages → Connect to Git**，选这个仓库；
-   构建命令留空，输出目录填 `public`。
+1. 在 Cloudflare 控制台 **Storage & databases → D1 SQL Database** 创建数据库
+   `muse-invite-pool`，打开它的 **Console**，把 `schema.sql` 里的三条语句逐条执行
+   （不要整段粘贴，注释会吞掉后面的语句）。
+2. **Workers & Pages → Create application → From Git repository**，授权 GitHub
+   （只选这个仓库），选 `muse-invite-pool` 部署。`wrangler.toml` 会被自动识别，
+   不用填构建命令。
 3. 部署后进项目 **Settings → Bindings**，添加 D1 绑定：
-   变量名 `DB`，选刚建的数据库。然后在 **Deployments** 里重新部署一次。
-4. （可选）**Custom domains** 添加 `muse.smellycat0222.xyz`，
-   再到 Porkbun 给域名加一条 CNAME：主机名 `muse`，指向 `<项目名>.pages.dev`。
+   变量名 `DB`，选刚建的数据库。然后重新部署一次。
+4. （可选）**Settings → Domains & Routes** 添加自定义域名 `muse.smellycat0222.xyz`，
+   按提示到 Porkbun 加 DNS 记录。
 
 ## 本地自检
 
