@@ -3,7 +3,7 @@
 
 const MAX_USES = 30; // 单个邀请码的兑换上限（以 Muse 内显示为准）
 const LIMITS = { submit: 5, claim: 20 }; // 每 IP 每日上限
-const PRIORITY_CODE = "CQWMAI"; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
+const PRIORITY_CODES = ["CQWMAI", "HWWSWA"]; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -83,8 +83,8 @@ async function claimCode(db, request) {
   const row = await db.prepare(
     `SELECT code, claims, successes FROM codes
      WHERE active = 1 AND successes < ?
-     ORDER BY (code = ?) DESC, claims ASC, invalids ASC, created_at ASC LIMIT 1`
-  ).bind(MAX_USES, PRIORITY_CODE).first();
+     ORDER BY (code IN (?, ?)) DESC, claims ASC, invalids ASC, created_at ASC LIMIT 1`
+  ).bind(MAX_USES, ...PRIORITY_CODES).first();
   if (!row) return json({ error: "码池暂时空了，过一会儿再来，或者把你的码留下来", errorCode: "empty_pool" }, 404);
   const token = [...crypto.getRandomValues(new Uint8Array(16))]
     .map((b) => b.toString(16).padStart(2, "0")).join("");
