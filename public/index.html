@@ -9,63 +9,103 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈‍⬛</text></svg>">
 </head>
 <body>
-<nav class="lang-switch" aria-label="Language">
-  <button data-lang="zh-CN">简体</button>
-  <button data-lang="zh-TW">繁體</button>
-  <button data-lang="en">English</button>
-  <button data-lang="ja">日本語</button>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#"><span class="brand-mark">🐈‍⬛</span><span class="brand-name">SMELLY CAT</span><span class="brand-badge" data-i18n="badge"></span></a>
+    <div class="nav-links">
+      <a href="#claim-card" data-i18n="navClaim"></a>
+      <a href="#how" data-i18n="navHow"></a>
+      <a href="#submit-card" data-i18n="navShare"></a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="lang-switch" aria-label="Language">
+      <button data-lang="zh-CN">简体</button>
+      <button data-lang="zh-TW">繁體</button>
+      <button data-lang="en">English</button>
+      <button data-lang="ja">日本語</button>
+    </div>
+  </div>
 </nav>
+
 <header class="hero">
-  <p class="kicker">SMELLY CAT · MUSE INVITE POOL</p>
-  <h1 data-i18n="title"></h1>
-  <p class="lede" data-i18n="lede"></p>
-  <div class="stats">
-    <div class="stat"><strong id="stat-available">—</strong><span data-i18n="statAvailable"></span></div>
-    <div class="stat"><strong id="stat-successes">—</strong><span data-i18n="statSuccesses"></span></div>
-    <div class="stat"><strong data-i18n="statFree"></strong><span data-i18n="statNoLogin"></span></div>
+  <div class="hero-text">
+    <p class="kicker">SMELLY CAT · MUSE INVITE POOL</p>
+    <h1 data-i18n="title"></h1>
+    <p class="lede" data-i18n="lede"></p>
+    <ul class="checks">
+      <li data-i18n="check1"></li>
+      <li data-i18n="check2"></li>
+      <li data-i18n="check3"></li>
+    </ul>
+    <div class="hero-btns">
+      <a class="btn primary" href="#claim-card" data-i18n="claimBtn"></a>
+      <a class="btn ghost" href="#submit-card" data-i18n="shareBtn"></a>
+    </div>
+    <p class="hero-note"><span class="dot"></span><span data-i18n="heroNote"></span></p>
+  </div>
+  <div class="demo-wrap">
+    <div class="demo-card">
+      <div class="demo-head"><span data-i18n="demoTitle"></span><span class="pill" data-i18n="demoStatus"></span></div>
+      <div class="demo-code"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+      <div class="demo-stats">
+        <div class="stat"><strong id="stat-available">—</strong><span data-i18n="statAvailable"></span></div>
+        <div class="stat"><strong id="stat-successes">—</strong><span data-i18n="statSuccesses"></span></div>
+        <div class="stat"><strong data-i18n="statFree"></strong><span data-i18n="statNoLogin"></span></div>
+      </div>
+      <div class="demo-progress"><span></span></div>
+    </div>
+    <p class="demo-caption" data-i18n="demoCaption"></p>
   </div>
 </header>
 
 <main>
-  <section class="card" id="claim-card">
-    <h2 data-i18n="claimTitle"></h2>
-    <p data-i18n="claimDesc"></p>
-    <button id="claim-btn" class="primary" data-i18n="claimBtn"></button>
-    <div id="claim-result" hidden>
-      <div class="code-box"><span id="claimed-code"></span><button id="copy-btn" data-i18n="copy"></button></div>
-      <p class="hint" id="claim-hint"></p>
-      <p data-i18n="feedbackAsk"></p>
-      <div class="feedback-row">
-        <button id="fb-success" class="good" data-i18n="fbSuccess"></button>
-        <button id="fb-invalid" class="bad" data-i18n="fbInvalid"></button>
-      </div>
+  <section id="how" class="section">
+    <p class="kicker">HOW IT WORKS</p>
+    <h2 class="section-title" data-i18n="howTitle"></h2>
+    <div class="steps-grid">
+      <div class="card step-card"><span class="step-num">01</span><strong data-i18n="step1Title"></strong><p data-i18n="step1Desc"></p></div>
+      <div class="card step-card"><span class="step-num">02</span><strong data-i18n="step2Title"></strong><p data-i18n="step2Desc"></p></div>
+      <div class="card step-card"><span class="step-num">03</span><strong data-i18n="step3Title"></strong><p data-i18n="step3Desc"></p></div>
     </div>
-    <p class="msg" id="claim-msg" role="status"></p>
-  </section>
-
-  <section class="card">
-    <h2 data-i18n="howTitle"></h2>
-    <ol class="steps">
-      <li><strong data-i18n="step1Title"></strong><span data-i18n="step1Desc"></span></li>
-      <li><strong data-i18n="step2Title"></strong><span data-i18n="step2Desc"></span></li>
-      <li><strong data-i18n="step3Title"></strong><span data-i18n="step3Desc"></span></li>
-    </ol>
     <p class="hint" data-i18n="howHint"></p>
   </section>
 
-  <section class="card" id="submit-card">
-    <h2 data-i18n="submitTitle"></h2>
-    <p data-i18n="submitDesc"></p>
-    <form id="submit-form">
-      <input id="submit-input" type="text" autocomplete="off" maxlength="300">
-      <input id="submit-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
-      <button type="submit" class="primary" data-i18n="submitBtn"></button>
-    </form>
-    <p class="msg" id="submit-msg" role="status"></p>
+  <section class="section">
+    <p class="kicker">CODE POOL</p>
+    <h2 class="section-title" data-i18n="poolHeading"></h2>
+    <div class="pool-grid">
+      <div class="card action-card" id="claim-card">
+        <h3 data-i18n="claimTitle"></h3>
+        <p data-i18n="claimDesc"></p>
+        <button id="claim-btn" class="primary big" data-i18n="claimBtn"></button>
+        <div id="claim-result" hidden>
+          <div class="code-box"><span id="claimed-code"></span><button id="copy-btn" data-i18n="copy"></button></div>
+          <p class="hint" id="claim-hint"></p>
+          <p data-i18n="feedbackAsk"></p>
+          <div class="feedback-row">
+            <button id="fb-success" class="good" data-i18n="fbSuccess"></button>
+            <button id="fb-invalid" class="bad" data-i18n="fbInvalid"></button>
+          </div>
+        </div>
+        <p class="msg" id="claim-msg" role="status"></p>
+      </div>
+
+      <div class="card action-card submit-card" id="submit-card">
+        <h3 data-i18n="submitTitle"></h3>
+        <p data-i18n="submitDesc"></p>
+        <form id="submit-form">
+          <input id="submit-input" type="text" autocomplete="off" maxlength="300">
+          <input id="submit-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
+          <button type="submit" class="primary big" data-i18n="submitBtn"></button>
+        </form>
+        <p class="msg" id="submit-msg" role="status"></p>
+      </div>
+    </div>
   </section>
 
-  <section class="card faq">
-    <h2 data-i18n="faqTitle"></h2>
+  <section class="section faq" id="faq">
+    <p class="kicker">FAQ</p>
+    <h2 class="section-title" data-i18n="faqTitle"></h2>
     <details><summary data-i18n="faq1Q"></summary><p data-i18n="faq1A"></p></details>
     <details><summary data-i18n="faq2Q"></summary><p data-i18n="faq2A"></p></details>
     <details><summary data-i18n="faq3Q"></summary><p data-i18n="faq3A"></p></details>
@@ -74,7 +114,10 @@
 </main>
 
 <footer>
-  <p data-i18n="footer"></p>
+  <div class="footer-inner">
+    <span class="brand-name">SMELLY CAT</span>
+    <p data-i18n="footer"></p>
+  </div>
 </footer>
 <script src="app.js"></script>
 </body>
