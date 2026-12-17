@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse 邀请码共享池 · 黑猫码池</title>
+<meta name="description" content="免费领取 Muse 邀请码，有多的也留一个给下一位。无需登录，一点复制，试完回报能不能用。">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈‍⬛</text></svg>">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">SMELLY CAT · MUSE INVITE POOL</p>
+  <h1>Muse 邀请码，<br>一起分享。</h1>
+  <p class="lede">领一个，去 Muse 试试。手上有多的邀请码，也留一个给下一位，让后来的人少等一会儿。</p>
+  <div class="stats">
+    <div class="stat"><strong id="stat-available">—</strong><span>个码可以领</span></div>
+    <div class="stat"><strong id="stat-successes">—</strong><span>次兑换成功</span></div>
+    <div class="stat"><strong>免费</strong><span>不用登录</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="claim-card">
+    <h2>领一个码</h2>
+    <p>每次给你的是被领得最少的那个，点一下就复制好了。</p>
+    <button id="claim-btn" class="primary">领一个邀请码</button>
+    <div id="claim-result" hidden>
+      <div class="code-box"><span id="claimed-code"></span><button id="copy-btn">复制</button></div>
+      <p class="hint" id="claim-hint"></p>
+      <p>在 Muse 里兑换后，回来告诉我们结果，后面的人就知道这个码还能不能用：</p>
+      <div class="feedback-row">
+        <button id="fb-success" class="good">兑换成功了</button>
+        <button id="fb-invalid" class="bad">用不了，已失效</button>
+      </div>
+    </div>
+    <p class="msg" id="claim-msg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>怎么用</h2>
+    <ol class="steps">
+      <li><strong>领一个码</strong><span>从上面的码池领，点一下复制。</span></li>
+      <li><strong>去 Muse 兑换</strong><span>注册后 48 小时内，在设置里找到「兑换邀请码」填进去。手机端：设置 → 兑换邀请码；网页端：设置 → 通用 → 用量 → 兑换邀请码。</span></li>
+      <li><strong>把多的传下去</strong><span>注册好以后你也会有自己的邀请码，放到下面的池子里，留给下一位。</span></li>
+    </ol>
+    <p class="hint">奖励多少、还能邀请几次，以 Muse 应用里邀请页面的显示为准。</p>
+  </section>
+
+  <section class="card" id="submit-card">
+    <h2>分享我的邀请码</h2>
+    <p>把你的 6 位邀请码放进池子。直接粘贴完整邀请链接也可以，会自动提取。</p>
+    <form id="submit-form">
+      <input id="submit-input" type="text" placeholder="例如 K4M2QP，或粘贴邀请链接" autocomplete="off" maxlength="300">
+      <input id="submit-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
+      <button type="submit" class="primary">放进码池</button>
+    </form>
+    <p class="msg" id="submit-msg" role="status"></p>
+  </section>
+
+  <section class="card faq">
+    <h2>常见问题</h2>
+    <details><summary>领到的码一定能用吗？</summary>
+      <p>不一定。码都是大家分享的，可能已经到了使用上限。用不了就回来点「已失效」，再领一个；大家的反馈会影响后面发给谁。</p></details>
+    <details><summary>「约还能用 N 次」准吗？</summary>
+      <p>是本站按成功反馈估的，不是 Muse 的实时数字。别的地方的使用这里看不到。</p></details>
+    <details><summary>这是 Meta 官方的吗？</summary>
+      <p>不是。这是一个独立的社区码池，不会要你的 Muse 或 Meta 账号密码。邀请码是免费分享的东西，不要向任何人买。</p></details>
+    <details><summary>我的码放进来会被滥用吗？</summary>
+      <p>邀请码本来就是用来分享的，别人兑换你的码对你只有好处。码池按「被领最少优先」轮换发放，不会把一个码发到爆。</p></details>
+  </section>
+</main>
+
+<footer>
+  <p>黑猫码池 · 独立社区项目，与 Meta 无关 · 邀请码免费分享，请勿买卖</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
