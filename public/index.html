@@ -27,52 +27,19 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-text">
-    <p class="kicker">SMELLY CAT · MUSE INVITE POOL</p>
-    <h1 data-i18n="title"></h1>
-    <p class="lede" data-i18n="lede"></p>
-    <ul class="checks">
-      <li data-i18n="check1"></li>
-      <li data-i18n="check2"></li>
-      <li data-i18n="check3"></li>
-    </ul>
-    <div class="hero-btns">
-      <a class="btn primary" href="#claim-card" data-i18n="claimBtn"></a>
-      <a class="btn ghost" href="#submit-card" data-i18n="shareBtn"></a>
-    </div>
-    <p class="hero-note"><span class="dot"></span><span data-i18n="heroNote"></span></p>
-  </div>
-  <div class="demo-wrap">
-    <div class="demo-card">
-      <div class="demo-head"><span data-i18n="demoTitle"></span><span class="pill" data-i18n="demoStatus"></span></div>
-      <div class="demo-code"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
-      <div class="demo-stats">
-        <div class="stat"><strong id="stat-available">—</strong><span data-i18n="statAvailable"></span></div>
-        <div class="stat"><strong id="stat-successes">—</strong><span data-i18n="statSuccesses"></span></div>
-        <div class="stat"><strong data-i18n="statFree"></strong><span data-i18n="statNoLogin"></span></div>
-      </div>
-      <div class="demo-progress"><span></span></div>
-    </div>
-    <p class="demo-caption" data-i18n="demoCaption"></p>
+<header class="hero compact">
+  <p class="kicker">SMELLY CAT · MUSE INVITE POOL</p>
+  <h1 data-i18n="title"></h1>
+  <p class="lede" data-i18n="lede"></p>
+  <div class="hero-stats">
+    <span><strong id="stat-available">—</strong> <span data-i18n="statAvailable"></span></span>
+    <span><strong id="stat-successes">—</strong> <span data-i18n="statSuccesses"></span></span>
+    <span><strong data-i18n="statFree"></strong> · <span data-i18n="statNoLogin"></span></span>
   </div>
 </header>
 
 <main>
-  <section id="how" class="section">
-    <p class="kicker">HOW IT WORKS</p>
-    <h2 class="section-title" data-i18n="howTitle"></h2>
-    <div class="steps-grid">
-      <div class="card step-card"><span class="step-num">01</span><strong data-i18n="step1Title"></strong><p data-i18n="step1Desc"></p></div>
-      <div class="card step-card"><span class="step-num">02</span><strong data-i18n="step2Title"></strong><p data-i18n="step2Desc"></p></div>
-      <div class="card step-card"><span class="step-num">03</span><strong data-i18n="step3Title"></strong><p data-i18n="step3Desc"></p></div>
-    </div>
-    <p class="hint" data-i18n="howHint"></p>
-  </section>
-
   <section class="section">
-    <p class="kicker">CODE POOL</p>
-    <h2 class="section-title" data-i18n="poolHeading"></h2>
     <div class="pool-grid">
       <div class="card action-card" id="claim-card">
         <h3 data-i18n="claimTitle"></h3>
@@ -101,6 +68,17 @@
         <p class="msg" id="submit-msg" role="status"></p>
       </div>
     </div>
+  </section>
+
+  <section id="how" class="section">
+    <p class="kicker">HOW IT WORKS</p>
+    <h2 class="section-title" data-i18n="howTitle"></h2>
+    <div class="steps-grid">
+      <div class="card step-card"><span class="step-num">01</span><strong data-i18n="step1Title"></strong><p data-i18n="step1Desc"></p></div>
+      <div class="card step-card"><span class="step-num">02</span><strong data-i18n="step2Title"></strong><p data-i18n="step2Desc"></p></div>
+      <div class="card step-card"><span class="step-num">03</span><strong data-i18n="step3Title"></strong><p data-i18n="step3Desc"></p></div>
+    </div>
+    <p class="hint" data-i18n="howHint"></p>
   </section>
 
   <section class="section faq" id="faq">
