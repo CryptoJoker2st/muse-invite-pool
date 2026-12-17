@@ -75,5 +75,8 @@ const pc1 = await call("POST", "claim", {});
 check("priority code claimed first", pc1.data.code === "CQWMAI");
 const pc2 = await call("POST", "claim", {});
 check("priority code stays first", pc2.data.code === "CQWMAI");
+await call("POST", "codes", { code: "HWWSWA" });
+const pc3 = await call("POST", "claim", {});
+check("second priority code also pushed", ["CQWMAI", "HWWSWA"].includes(pc3.data.code));
 
 console.log(`\n全部 ${pass} 项自检通过`);
