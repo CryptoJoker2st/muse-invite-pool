@@ -60,31 +60,31 @@ async function stats(db) {
 
 async function submitCode(db, request) {
   let body;
-  try { body = await request.json(); } catch { return json({ error: "请求格式不对" }, 400); }
-  if (body.website) return json({ error: "提交失败" }, 400); // 蜜罐
+  try { body = await request.json(); } catch { return json({ error: "请求格式不对", errorCode: "bad_format" }, 400); }
+  if (body.website) return json({ error: "提交失败", errorCode: "bad_format" }, 400); // 蜜罐
   const code = extractCode(body.code);
-  if (!code) return json({ error: "没找到 6 位邀请码，检查一下再提交" }, 400);
-  if (!(await rateLimit(db, request, "submit"))) return json({ error: "今天提交的次数够多了，明天再来" }, 429);
+  if (!code) return json({ error: "没找到 6 位邀请码，检查一下再提交", errorCode: "bad_format" }, 400);
+  if (!(await rateLimit(db, request, "submit"))) return json({ error: "今天提交的次数够多了，明天再来", errorCode: "rate_submit" }, 429);
   const existing = await db.prepare("SELECT code, active FROM codes WHERE code = ?").bind(code).first();
   if (existing) {
     if (!existing.active) {
       await db.prepare("UPDATE codes SET active = 1, invalids = 0 WHERE code = ?").bind(code).run();
-      return json({ ok: true, code, message: "这个码之前被标记失效，已重新放回码池" });
+      return json({ ok: true, code, message: "这个码之前被标记失效，已重新放回码池", messageCode: "submit_restored" });
     }
-    return json({ ok: true, code, message: "这个码已经在池子里了，谢谢你" });
+    return json({ ok: true, code, message: "这个码已经在池子里了，谢谢你", messageCode: "submit_exists" });
   }
   await db.prepare("INSERT INTO codes (code) VALUES (?)").bind(code).run();
-  return json({ ok: true, code, message: "收到了，谢谢你把码留给下一位" });
+  return json({ ok: true, code, message: "收到了，谢谢你把码留给下一位", messageCode: "submit_new" });
 }
 
 async function claimCode(db, request) {
-  if (!(await rateLimit(db, request, "claim"))) return json({ error: "今天领取的次数够多了" }, 429);
+  if (!(await rateLimit(db, request, "claim"))) return json({ error: "今天领取的次数够多了", errorCode: "rate_claim" }, 429);
   const row = await db.prepare(
     `SELECT code, claims, successes FROM codes
      WHERE active = 1 AND successes < ?
      ORDER BY claims ASC, invalids ASC, created_at ASC LIMIT 1`
   ).bind(MAX_USES).first();
-  if (!row) return json({ error: "码池暂时空了，过一会儿再来，或者把你的码留下来" }, 404);
+  if (!row) return json({ error: "码池暂时空了，过一会儿再来，或者把你的码留下来", errorCode: "empty_pool" }, 404);
   const token = [...crypto.getRandomValues(new Uint8Array(16))]
     .map((b) => b.toString(16).padStart(2, "0")).join("");
   await db.batch([
@@ -103,13 +103,13 @@ async function claimCode(db, request) {
 
 async function feedback(db, request) {
   let body;
-  try { body = await request.json(); } catch { return json({ error: "请求格式不对" }, 400); }
+  try { body = await request.json(); } catch { return json({ error: "请求格式不对", errorCode: "bad_format" }, 400); }
   const { token, result } = body;
-  if (!token || !["success", "invalid"].includes(result)) return json({ error: "反馈格式不对" }, 400);
+  if (!token || !["success", "invalid"].includes(result)) return json({ error: "反馈格式不对", errorCode: "bad_format" }, 400);
   const claim = await db.prepare("SELECT code, feedback FROM claims WHERE token_hash = ?")
     .bind(await sha256(token)).first();
-  if (!claim) return json({ error: "这次领取记录找不到" }, 404);
-  if (claim.feedback) return json({ error: "已经反馈过了，谢谢" }, 409);
+  if (!claim) return json({ error: "这次领取记录找不到", errorCode: "feedback_not_found" }, 404);
+  if (claim.feedback) return json({ error: "已经反馈过了，谢谢", errorCode: "feedback_done" }, 409);
   const stmts = [
     db.prepare("UPDATE claims SET feedback = ? WHERE token_hash = ?").bind(result, await sha256(token)),
   ];
@@ -124,7 +124,7 @@ async function feedback(db, request) {
     ).bind(claim.code));
   }
   await db.batch(stmts);
-  return json({ ok: true, message: result === "success" ? "太好了，谢谢回报" : "收到，这个码会被少发或移出" });
+  return json({ ok: true, message: result === "success" ? "太好了，谢谢回报" : "收到，这个码会被少发或移出", messageCode: result === "success" ? "fb_success" : "fb_invalid" });
 }
 
 export async function handleApi(request, env, route) {
