@@ -1,8 +1,13 @@
 name = "muse-invite-pool"
-pages_build_output_dir = "public"
+main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
-# D1 绑定也可以在 Cloudflare 控制台 Settings → Bindings 里添加（变量名 DB），二选一。
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+# D1 绑定：部署后在 Cloudflare 控制台 Settings → Bindings 添加，
+# 变量名 DB，选数据库 muse-invite-pool；或把 database_id 填好后取消下面注释。
 # [[d1_databases]]
 # binding = "DB"
 # database_name = "muse-invite-pool"
