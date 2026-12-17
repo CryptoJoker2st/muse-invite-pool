@@ -1,6 +1,11 @@
 const I18N = {
   "zh-CN": {
     pageTitle: "Muse 邀请码共享池 · 黑猫码池",
+    badge: "免费领码", navClaim: "领一个码", navHow: "怎么用", navShare: "分享我的码",
+    check1: "完全免费", check2: "不用登录", check3: "坏码自动淘汰",
+    shareBtn: "有多的码？留一个 ↗", heroNote: "码池实时更新，领完回来回报结果",
+    demoTitle: "码池状态", demoStatus: "开放领取", demoCaption: "领到的码会显示在这里，点一下就复制好了",
+    poolHeading: "领一个，或者留一个",
     title: "Muse 邀请码，\n一起分享。",
     lede: "领一个，去 Muse 试试。手上有多的邀请码，也留一个给下一位，让后来的人少等一会儿。",
     statAvailable: "个码可以领", statSuccesses: "次兑换成功", statFree: "免费", statNoLogin: "不用登录",
@@ -34,6 +39,11 @@ const I18N = {
   },
   "zh-TW": {
     pageTitle: "Muse 邀請碼共享池 · 黑貓碼池",
+    badge: "免費領碼", navClaim: "領一個碼", navHow: "怎麼用", navShare: "分享我的碼",
+    check1: "完全免費", check2: "不用登入", check3: "壞碼自動淘汰",
+    shareBtn: "有多的碼？留一個 ↗", heroNote: "碼池即時更新，領完回來回報結果",
+    demoTitle: "碼池狀態", demoStatus: "開放領取", demoCaption: "領到的碼會顯示在這裡，點一下就複製好了",
+    poolHeading: "領一個，或者留一個",
     title: "Muse 邀請碼，\n一起分享。",
     lede: "領一個，去 Muse 試試。手上有多的邀請碼，也留一個給下一位，讓後來的人少等一會兒。",
     statAvailable: "個碼可以領", statSuccesses: "次兌換成功", statFree: "免費", statNoLogin: "不用登入",
@@ -67,6 +77,11 @@ const I18N = {
   },
   en: {
     pageTitle: "Muse Invite Code Pool · Smelly Cat",
+    badge: "Free codes", navClaim: "Get a code", navHow: "How it works", navShare: "Share mine",
+    check1: "Completely free", check2: "No sign-in", check3: "Dead codes auto-removed",
+    shareBtn: "Got extras? Leave one ↗", heroNote: "Live pool — report back after redeeming",
+    demoTitle: "Pool status", demoStatus: "Open", demoCaption: "Your claimed code appears here, copied with one tap",
+    poolHeading: "Take one, or leave one",
     title: "Muse invite codes,\nshared together.",
     lede: "Grab a code and try Muse. Got extras? Leave one for the next person, so they wait a little less.",
     statAvailable: "codes available", statSuccesses: "successful redemptions", statFree: "Free", statNoLogin: "no sign-in",
@@ -100,6 +115,11 @@ const I18N = {
   },
   ja: {
     pageTitle: "Muse 招待コード共有プール · 黒猫プール",
+    badge: "無料配布中", navClaim: "コードをもらう", navHow: "使い方", navShare: "シェアする",
+    check1: "完全無料", check2: "ログイン不要", check3: "使えないコードは自動で除外",
+    shareBtn: "余っている？置いていく ↗", heroNote: "プールはリアルタイム更新。使ったら結果を教えて",
+    demoTitle: "プールの状態", demoStatus: "配布中", demoCaption: "もらったコードがここに表示され、タップでコピーできます",
+    poolHeading: "もらう、または置いていく",
     title: "Muse の招待コードを、\nみんなでシェア。",
     lede: "コードをもらって Muse を試してみて。余っている招待コードがあれば、次の人のために置いていってください。",
     statAvailable: "個のコードが受取可能", statSuccesses: "回の利用成功", statFree: "無料", statNoLogin: "ログイン不要",
@@ -155,7 +175,18 @@ function applyLang(next) {
   document.documentElement.lang = lang;
   document.title = t().pageTitle;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t()[el.dataset.i18n] || "";
+    const val = t()[el.dataset.i18n] || "";
+    if (el.dataset.i18n === "title" && val.includes("\n")) {
+      const [first, ...rest] = val.split("\n");
+      el.innerHTML = "";
+      el.append(document.createTextNode(first), document.createElement("br"));
+      const grad = document.createElement("span");
+      grad.className = "grad";
+      grad.textContent = rest.join(" ");
+      el.append(grad);
+    } else {
+      el.textContent = val;
+    }
   });
   document.querySelectorAll(".lang-switch button").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === lang);
