@@ -6,9 +6,8 @@ compatibility_date = "2026-12-01"
 directory = "public"
 binding = "ASSETS"
 
-# D1 绑定：部署后在 Cloudflare 控制台 Settings → Bindings 添加，
-# 变量名 DB，选数据库 muse-invite-pool；或把 database_id 填好后取消下面注释。
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "muse-invite-pool"
-# database_id = "<在 D1 控制台复制>"
+# D1 绑定写在配置里，Git 自动部署时不会被冲掉。
+[[d1_databases]]
+binding = "DB"
+database_name = "muse-invite-pool"
+database_id = "42fed11b-9f4e-4fb3-94aa-47c8f74102b0"
