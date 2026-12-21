@@ -75,8 +75,13 @@ const pc1 = await call("POST", "claim", {});
 check("priority code claimed first", pc1.data.code === "CQWMAI");
 const pc2 = await call("POST", "claim", {});
 check("priority code stays first", pc2.data.code === "CQWMAI");
-await call("POST", "codes", { code: "HWWSWA" });
+// 已下架的码：不能重新提交，池子里已有的也不再发放、不计入可用数
+r = await call("POST", "codes", { code: "HWWSWA" });
+check("removed code cannot be resubmitted", r.status === 400 && r.data.errorCode === "code_removed");
+sqlite.prepare("INSERT INTO codes (code) VALUES ('HWWSWA')").run();
 const pc3 = await call("POST", "claim", {});
-check("second priority code also pushed", ["CQWMAI", "HWWSWA"].includes(pc3.data.code));
+check("removed code never claimed", pc3.data.code === "CQWMAI");
+r = await call("GET", "stats");
+check("removed code excluded from stats", r.data.available === 2 && r.data.total === 3);
 
 console.log(`\n全部 ${pass} 项自检通过`);

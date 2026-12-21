@@ -3,7 +3,9 @@
 
 const MAX_USES = 30; // 单个邀请码的兑换上限（以 Muse 内显示为准）
 const LIMITS = { submit: 5, claim: 20 }; // 每 IP 每日上限
-const PRIORITY_CODES = ["CQWMAI", "HWWSWA"]; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
+const PRIORITY_CODES = ["CQWMAI"]; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
+const REMOVED_CODES = ["HWWSWA"]; // 已下架的码：不再发放，也不能重新提交进池
+const placeholders = (list) => list.map(() => "?").join(", ");
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -52,10 +54,10 @@ async function rateLimit(db, request, action) {
 async function stats(db) {
   const row = await db.prepare(
     `SELECT
-       (SELECT COUNT(*) FROM codes WHERE active = 1) AS available,
-       (SELECT COUNT(*) FROM codes) AS total,
+       (SELECT COUNT(*) FROM codes WHERE active = 1 AND code NOT IN (${placeholders(REMOVED_CODES)})) AS available,
+       (SELECT COUNT(*) FROM codes WHERE code NOT IN (${placeholders(REMOVED_CODES)})) AS total,
        (SELECT COALESCE(SUM(successes), 0) FROM codes) AS successes`
-  ).first();
+  ).bind(...REMOVED_CODES, ...REMOVED_CODES).first();
   return { available: row.available, total: row.total, successes: row.successes };
 }
 
@@ -65,6 +67,7 @@ async function submitCode(db, request) {
   if (body.website) return json({ error: "提交失败", errorCode: "bad_format" }, 400); // 蜜罐
   const code = extractCode(body.code);
   if (!code) return json({ error: "没找到 6 位邀请码，检查一下再提交", errorCode: "bad_format" }, 400);
+  if (REMOVED_CODES.includes(code)) return json({ error: "这个码已下架，不再收进码池", errorCode: "code_removed" }, 400);
   if (!(await rateLimit(db, request, "submit"))) return json({ error: "今天提交的次数够多了，明天再来", errorCode: "rate_submit" }, 429);
   const existing = await db.prepare("SELECT code, active FROM codes WHERE code = ?").bind(code).first();
   if (existing) {
@@ -82,9 +85,9 @@ async function claimCode(db, request) {
   if (!(await rateLimit(db, request, "claim"))) return json({ error: "今天领取的次数够多了", errorCode: "rate_claim" }, 429);
   const row = await db.prepare(
     `SELECT code, claims, successes FROM codes
-     WHERE active = 1 AND successes < ?
-     ORDER BY (code IN (?, ?)) DESC, claims ASC, invalids ASC, created_at ASC LIMIT 1`
-  ).bind(MAX_USES, ...PRIORITY_CODES).first();
+     WHERE active = 1 AND successes < ? AND code NOT IN (${placeholders(REMOVED_CODES)})
+     ORDER BY (code IN (${placeholders(PRIORITY_CODES)})) DESC, claims ASC, invalids ASC, created_at ASC LIMIT 1`
+  ).bind(MAX_USES, ...REMOVED_CODES, ...PRIORITY_CODES).first();
   if (!row) return json({ error: "码池暂时空了，过一会儿再来，或者把你的码留下来", errorCode: "empty_pool" }, 404);
   const token = [...crypto.getRandomValues(new Uint8Array(16))]
     .map((b) => b.toString(16).padStart(2, "0")).join("");
