@@ -21,3 +21,9 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL DEFAULT 0,
   day TEXT NOT NULL
 );
+
+-- 一次性数据订正的已执行标记（代码也会自动建这张表）
+CREATE TABLE IF NOT EXISTS claim_corrections (
+  id TEXT PRIMARY KEY,
+  applied_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

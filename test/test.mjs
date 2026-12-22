@@ -69,12 +69,15 @@ for (let i = 0; i < 10; i++) {
 r = await call("GET", "stats");
 check("invalid code removed after 3 reports", r.data.available === 1);
 
-// 站长码优先发放
+// 站长码优先发放；领取次数一次性订正为 15 后照常递增，不反复重置
 await call("POST", "codes", { code: "CQWMAI" });
+sqlite.prepare("UPDATE codes SET claims = 209 WHERE code = 'CQWMAI'").run();
 const pc1 = await call("POST", "claim", {});
 check("priority code claimed first", pc1.data.code === "CQWMAI");
+check("claim count corrected to 15 then incremented", pc1.data.claims === 16);
 const pc2 = await call("POST", "claim", {});
 check("priority code stays first", pc2.data.code === "CQWMAI");
+check("claim correction runs only once", pc2.data.claims === 17);
 // 已下架的码：不能重新提交，池子里已有的也不再发放、不计入可用数
 r = await call("POST", "codes", { code: "HWWSWA" });
 check("removed code cannot be resubmitted", r.status === 400 && r.data.errorCode === "code_removed");

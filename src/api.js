@@ -5,6 +5,10 @@ const MAX_USES = 30; // 单个邀请码的兑换上限（以 Muse 内显示为�
 const LIMITS = { submit: 5, claim: 20 }; // 每 IP 每日上限
 const PRIORITY_CODES = ["CQWMAI"]; // 站长自己的码，优先发放（用满/失效后自动回到轮换）
 const REMOVED_CODES = ["HWWSWA"]; // 已下架的码：不再发放，也不能重新提交进池
+// 一次性数据订正：站长确认 CQWMAI 的领取次数应为 15（原显示 209）。
+// 部署后首次 API 请求执行并写入标记，之后领取照常 +1，不会反复重置。
+const CLAIM_CORRECTIONS = [{ id: "2026-12-22-CQWMAI-claims-15", code: "CQWMAI", claims: 15 }];
+let claimCorrectionsChecked = false;
 const placeholders = (list) => list.map(() => "?").join(", ");
 
 function json(data, status = 200) {
@@ -49,6 +53,30 @@ async function rateLimit(db, request, action) {
     "INSERT INTO rate_limits (key, count, day) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET count = count + 1"
   ).bind(key, day).run();
   return true;
+}
+
+async function applyClaimCorrections(db) {
+  if (claimCorrectionsChecked) return;
+  try {
+    await db.prepare(
+      "CREATE TABLE IF NOT EXISTS claim_corrections (id TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (datetime('now')))"
+    ).run();
+    let allDone = true;
+    for (const correction of CLAIM_CORRECTIONS) {
+      const applied = await db.prepare("SELECT id FROM claim_corrections WHERE id = ?").bind(correction.id).first();
+      if (applied) continue;
+      const existing = await db.prepare("SELECT code FROM codes WHERE code = ?").bind(correction.code).first();
+      if (!existing) { allDone = false; continue; } // 码还没进池时不写标记，等它进池后再订正
+      await db.batch([
+        db.prepare("UPDATE codes SET claims = ? WHERE code = ?").bind(correction.claims, correction.code),
+        db.prepare("INSERT OR IGNORE INTO claim_corrections (id) VALUES (?)").bind(correction.id),
+      ]);
+    }
+    claimCorrectionsChecked = allDone;
+  } catch (e) {
+    // 订正失败不拖垮码池本身，下次请求再重试
+    console.error("claim correction failed", e);
+  }
 }
 
 async function stats(db) {
@@ -134,6 +162,7 @@ async function feedback(db, request) {
 export async function handleApi(request, env, route) {
   const db = env.DB;
   if (!db) return json({ error: "码池还没接好数据库" }, 503);
+  await applyClaimCorrections(db);
   try {
     if (request.method === "GET" && route === "stats") return json(await stats(db));
     if (request.method === "POST" && route === "codes") return submitCode(db, request);
